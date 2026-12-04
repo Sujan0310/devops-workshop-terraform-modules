@@ -1,3 +1,4 @@
+
 variable "ami_id" {
   description = "Linux AMI ID in the selected AWS region, compatible with the instance type."
   type        = string
@@ -14,12 +15,30 @@ variable "subnet_id" {
   type        = string
 }
 
-variable "ssh_cidr" {
-  description = "Allowed SSH source as a single public IPv4 address in /32 CIDR notation."
-  type        = string
+variable "ingress_rules" {
+  description = "Inbound security group rules for the workshop Jenkins host."
+  type = list(object({
+    description      = optional(string)
+    from_port        = number
+    to_port          = number
+    protocol         = string
+    cidr_blocks      = optional(list(string), [])
+    ipv6_cidr_blocks = optional(list(string), [])
+    prefix_list_ids  = optional(list(string), [])
+    security_groups  = optional(list(string), [])
+    self             = optional(bool, false)
+  }))
+  nullable = false
+}
 
-  validation {
-    condition     = can(cidrnetmask(var.ssh_cidr)) && endswith(var.ssh_cidr, "/32")
-    error_message = "Use a single IPv4 address in /32 CIDR notation."
-  }
+variable "root_volume_size" {
+  description = "Size of the root EBS volume in GB."
+  type        = number
+  default     = 50
+}
+
+variable "instance_name" {
+  description = "Name tag for the Jenkins EC2 instances"
+  type        = string
+  default     = "workshop-jenkins"
 }
