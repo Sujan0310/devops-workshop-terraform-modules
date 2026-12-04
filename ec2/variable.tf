@@ -42,3 +42,7 @@ variable "instance_name" {
   type        = string
   default     = "workshop-jenkins"
 }
+variable "instance_name" {
+  type    = string
+  default = "workshop-jenkins"
+}
