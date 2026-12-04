@@ -1,3 +1,4 @@
+
 variable "ami_id" {
   description = "Linux AMI ID in the selected AWS region, compatible with the instance type."
   type        = string
@@ -34,4 +35,10 @@ variable "root_volume_size" {
   description = "Size of the root EBS volume in GB."
   type        = number
   default     = 50
+}
+
+variable "instance_name" {
+  description = "Name tag for the Jenkins EC2 instances"
+  type        = string
+  default     = "workshop-jenkins"
 }
